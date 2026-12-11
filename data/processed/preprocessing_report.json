@@ -1,0 +1,118 @@
+{
+  "generated_at": "2026-12-11T11:51:34.236Z",
+  "source": "geraimuslim.sever.my.id/api/products",
+  "total_categories": 9,
+  "total_products": 117,
+  "in_stock_count": 90,
+  "preorder_count": 16,
+  "out_of_stock_count": 11,
+  "discounted_count": 40,
+  "raw_total_chars": 115392,
+  "processed_rag_chars": 61320,
+  "avg_raw_chars": 986,
+  "avg_processed_chars": 524,
+  "compression_ratio_percent": 46.9,
+  "age_distribution": {
+    "13+ Tahun": 22,
+    "Parenting & Umum": 9,
+    "4-6 Tahun": 51,
+    "7-12 Tahun": 15,
+    "0-3 Tahun": 20
+  },
+  "format_distribution": {
+    "Softcover": 79,
+    "Mainan Edukasi": 12,
+    "Poster Edukasi": 4,
+    "Board Book": 7,
+    "Pop-Up Book": 3,
+    "Hardcover": 4,
+    "Komik Edukasi": 5,
+    "Flashcard": 2,
+    "Buku Saku": 1
+  },
+  "category_distribution": {
+    "Komik, Novel & Bacaan Anak": 13,
+    "Parenting & Mainan Edukasi": 18,
+    "Sains, Aktivitas & Pelajaran": 21,
+    "Al-Qur'an & Ibadah": 14,
+    "Bahasa Arab & Asing": 8,
+    "Adab & Akhlak": 13,
+    "Board Book & Balita": 16,
+    "Kisah Islami & Sirah": 4,
+    "Tauhid & Aqidah": 10
+  },
+  "top_keywords": [
+    {
+      "keyword": "softcover",
+      "count": 80
+    },
+    {
+      "keyword": "paud",
+      "count": 51
+    },
+    {
+      "keyword": "tk",
+      "count": 51
+    },
+    {
+      "keyword": "prasekolah",
+      "count": 51
+    },
+    {
+      "keyword": "aktivitas",
+      "count": 42
+    },
+    {
+      "keyword": "adab",
+      "count": 25
+    },
+    {
+      "keyword": "remaja",
+      "count": 24
+    },
+    {
+      "keyword": "sains",
+      "count": 24
+    },
+    {
+      "keyword": "mainan edukasi",
+      "count": 23
+    },
+    {
+      "keyword": "smp",
+      "count": 22
+    },
+    {
+      "keyword": "sma",
+      "count": 22
+    },
+    {
+      "keyword": "akhlak",
+      "count": 21
+    },
+    {
+      "keyword": "al-qur'an",
+      "count": 20
+    },
+    {
+      "keyword": "bayi",
+      "count": 20
+    },
+    {
+      "keyword": "balita",
+      "count": 20
+    },
+    {
+      "keyword": "batita",
+      "count": 20
+    },
+    {
+      "keyword": "parenting",
+      "count": 19
+    },
+    {
+      "keyword": "board book",
+      "count": 17
+    }
+  ]
+}

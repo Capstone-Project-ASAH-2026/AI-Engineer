@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "name": "Tauhid & Aqidah",
+    "slug": "tauhid-dan-aqidah",
+    "description": "Buku pengenalan Allah, rukun iman, aqidah dasar, dan tauhid untuk anak hingga remaja.",
+    "sort_order": 1,
+    "product_count": 10
+  },
+  {
+    "id": 2,
+    "name": "Adab & Akhlak",
+    "slug": "adab-dan-akhlak",
+    "description": "Pembiasaan adab harian, akhlak mulia, dan karakter Islami anak di rumah maupun sekolah.",
+    "sort_order": 2,
+    "product_count": 13
+  },
+  {
+    "id": 3,
+    "name": "Kisah Islami & Sirah",
+    "slug": "kisah-islami-dan-sirah",
+    "description": "Sirah Nabawiyah, kisah para nabi, sahabat, ulama, serta teladan tokoh Islami shahih.",
+    "sort_order": 3,
+    "product_count": 4
+  },
+  {
+    "id": 4,
+    "name": "Al-Qur'an & Ibadah",
+    "slug": "al-quran-dan-ibadah",
+    "description": "Mushaf, panduan belajar Al-Qur'an, fiqih ibadah praktis, serta kumpulan doa dan dzikir.",
+    "sort_order": 4,
+    "product_count": 14
+  },
+  {
+    "id": 5,
+    "name": "Bahasa Arab & Asing",
+    "slug": "bahasa-arab-dan-asing",
+    "description": "Buku belajar bahasa Arab, bahasa Inggris, dan buku bilingual edukatif anak.",
+    "sort_order": 5,
+    "product_count": 8
+  },
+  {
+    "id": 6,
+    "name": "Board Book & Balita",
+    "slug": "board-book-dan-balita",
+    "description": "Buku tebal anti-sobek, popup book, dan wipe clean book aman untuk bayi serta balita.",
+    "sort_order": 6,
+    "product_count": 16
+  },
+  {
+    "id": 7,
+    "name": "Komik, Novel & Bacaan Anak",
+    "slug": "komik-novel-dan-bacaan-anak",
+    "description": "Komik Islami positif, seri cerita anak, hingga novel remaja sarat hikmah.",
+    "sort_order": 7,
+    "product_count": 13
+  },
+  {
+    "id": 8,
+    "name": "Sains, Aktivitas & Pelajaran",
+    "slug": "sains-aktivitas-dan-pelajaran",
+    "description": "Ensiklopedia, sains & eksperimen, buku aktivitas, calistung, coding, dan pelajaran sekolah.",
+    "sort_order": 8,
+    "product_count": 21
+  },
+  {
+    "id": 9,
+    "name": "Parenting & Mainan Edukasi",
+    "slug": "parenting-dan-mainan-edukasi",
+    "description": "Panduan pengasuhan Islami orang tua, mainan Montessori, magnetic tiles, flashcard, dan poster.",
+    "sort_order": 9,
+    "product_count": 18
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "publishers": [
+    "Abunnada",
+    "Ahlan",
+    "Arasy",
+    "Bibo",
+    "El Hana",
+    "Erlangga",
+    "GTS Grow The Seed",
+    "Mitra Gerai Muslim",
+    "Namla",
+    "PQS",
+    "Pinisi Samudra Ilmu",
+    "Tasmim Kids",
+    "Yaumi"
+  ],
+  "age_ranges": [
+    "0-3 Tahun",
+    "4-6 Tahun",
+    "7-12 Tahun",
+    "13+ Tahun",
+    "Parenting & Umum"
+  ],
+  "price_range": {
+    "min_price": 3000,
+    "max_price": 361000
+  }
+}
