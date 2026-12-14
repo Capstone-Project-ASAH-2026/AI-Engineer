@@ -5,11 +5,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createServer as createViteServer } from 'vite';
 import { curatorService, DEFAULT_CONFIG_ID, MODEL_CONFIGS } from './server/ai/assistant.ts';
+import { customIntentClassifier } from './server/ai/customClassifier.ts';
 import { EVAL_DATASET, loadSavedEvalReport, runLiveEvaluation } from './server/ai/evaluator.ts';
 import { loadPreprocessedCatalog, preprocessCatalog } from './server/ai/preprocess.ts';
 import type { ModelConfigId, RawCategory, RawProduct } from './server/ai/types.ts';
 
-const PORT = 3000;
+const PORT =
+  process.env.NODE_ENV === 'production' ? Number(process.env.PORT) || 3000 : 3000;
 const MAX_QUESTION_LENGTH = 500;
 
 async function startServer() {
@@ -261,6 +263,13 @@ async function startServer() {
   });
 
   // 5. Multi-Model Evaluation Benchmark endpoints
+  app.get('/api/eval/ml-comparison', (_req, res) => {
+    res.json({
+      status: 'ok',
+      report: customIntentClassifier.getComparisonReport(),
+    });
+  });
+
   app.get('/api/eval/results', (_req, res) => {
     const saved = loadSavedEvalReport();
     res.json({

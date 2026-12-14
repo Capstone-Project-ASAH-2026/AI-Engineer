@@ -110,6 +110,11 @@ export interface AssistantChatResponseData {
   config_id: ModelConfigId;
   retrieved_count: number;
   latency_ms: number;
+  intent_prediction?: {
+    intent: string;
+    confidence: number;
+    model: string;
+  };
   token_usage?: {
     prompt_tokens: number;
     output_tokens: number;

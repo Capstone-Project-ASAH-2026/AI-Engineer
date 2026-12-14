@@ -1,23 +1,31 @@
 import { Play } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import type { EvalReport, ModelEvalSummary } from '../types';
+import type { EvalReport, MlModelComparisonReport, ModelEvalSummary } from '../types';
 
 export function EvaluationView() {
   const [report, setReport] = useState<EvalReport | null>(null);
+  const [mlReport, setMlReport] = useState<MlModelComparisonReport | null>(null);
   const [selectedConfig, setSelectedConfig] = useState<ModelEvalSummary | null>(null);
   const [isRunning, setIsRunning] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   async function loadResults() {
     try {
-      const resp = await fetch('/api/eval/results');
-      const data = await resp.json();
+      const [evalResp, mlResp] = await Promise.all([
+        fetch('/api/eval/results'),
+        fetch('/api/eval/ml-comparison'),
+      ]);
+      const data = await evalResp.json();
       if (data.status === 'ok' && data.report) {
         setReport(data.report);
         const preferred =
           data.report.configs.find((c: ModelEvalSummary) => c.config_id === 'flash-lite-hybrid') ||
           data.report.configs[0];
         setSelectedConfig(preferred || null);
+      }
+      const mlData = await mlResp.json();
+      if (mlData.status === 'ok' && mlData.report) {
+        setMlReport(mlData.report);
       }
     } catch {
       setErrorMsg('Gagal memuat hasil evaluasi.');
@@ -58,13 +66,13 @@ export function EvaluationView() {
       <div className="flex flex-col gap-4 border-b border-[#E7E2D8] pb-6 md:flex-row md:items-end md:justify-between">
         <div className="max-w-2xl">
           <p className="text-xs font-medium text-[#57534E]">
-            03. Perbandingan Minimal Dua Model / Konfigurasi AI
+            03. Perbandingan Model ML Sendiri &amp; Konfigurasi Gen AI
           </p>
           <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-[#1C1917] sm:text-4xl">
             Benchmark &amp; Metrik Evaluasi
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-[#57534E]">
-            Evaluasi otomatis pada dataset uji terstandar Gerai Muslim (rekomendasi usia, cek Pre-Order, pencarian mainan edukasi, filter budget, dan guardrail out-of-scope) menggunakan metrik yang sama persis.
+            Evaluasi dua lapisan model: (1) model klasifikasi intent 4-kelas yang dilatih sendiri dari dataset Gerai Muslim, dan (2) konfigurasi RAG + Gemini API sebagai fitur generatif pendukung.
           </p>
         </div>
 
@@ -82,6 +90,63 @@ export function EvaluationView() {
       {errorMsg && (
         <div className="rounded-lg border border-[#9A3412]/30 bg-[#FEF2F2] px-4 py-3 text-xs text-[#9A3412]">
           {errorMsg}
+        </div>
+      )}
+
+      {mlReport && (
+        <div className="overflow-hidden rounded-xl border border-[#E7E2D8] bg-white">
+          <div className="flex flex-col gap-1 border-b border-[#E7E2D8] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="text-sm font-semibold text-[#1C1917]">
+                Model AI Utama (Dilatih Sendiri · Klasifikasi 4 Intent Pelanggan)
+              </h2>
+              <p className="text-xs text-[#57534E]">
+                {mlReport.total_samples} sampel seimbang (20 per kelas) · {mlReport.split_ratio} · Tanpa TensorFlow Hub / AutoML
+              </p>
+            </div>
+            <span className="text-xs font-medium text-[#1B4332]">
+              Aktif di Router: {mlReport.winner_model}
+            </span>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead className="border-b border-[#E7E2D8] bg-[#FAF8F4] text-[#57534E]">
+                <tr>
+                  <th className="px-4 py-3 font-semibold">Model Klasifikasi</th>
+                  <th className="px-4 py-3 font-semibold">Algoritma</th>
+                  <th className="px-4 py-3 text-right font-semibold">Accuracy</th>
+                  <th className="px-4 py-3 text-right font-semibold">Macro Precision</th>
+                  <th className="px-4 py-3 text-right font-semibold">Macro Recall</th>
+                  <th className="px-4 py-3 text-right font-semibold">Macro F1-Score</th>
+                  <th className="px-4 py-3 text-right font-semibold">Fitur Vocab</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#E7E2D8]">
+                {mlReport.models.map((m) => (
+                  <tr key={m.model_name}>
+                    <td className="px-4 py-3.5 font-semibold text-[#1C1917]">{m.model_name}</td>
+                    <td className="px-4 py-3.5 text-[#57534E]">{m.algorithm}</td>
+                    <td className="px-4 py-3.5 text-right font-mono font-semibold text-[#1B4332] tabular-nums">
+                      {m.accuracy_pct.toFixed(1)}%
+                    </td>
+                    <td className="px-4 py-3.5 text-right font-mono text-[#1C1917] tabular-nums">
+                      {m.macro_precision_pct.toFixed(1)}%
+                    </td>
+                    <td className="px-4 py-3.5 text-right font-mono text-[#1C1917] tabular-nums">
+                      {m.macro_recall_pct.toFixed(1)}%
+                    </td>
+                    <td className="px-4 py-3.5 text-right font-mono font-semibold text-[#1C1917] tabular-nums">
+                      {m.macro_f1_pct.toFixed(1)}%
+                    </td>
+                    <td className="px-4 py-3.5 text-right font-mono text-[#57534E] tabular-nums">
+                      {m.vocab_size}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
 

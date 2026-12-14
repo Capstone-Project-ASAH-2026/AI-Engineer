@@ -140,6 +140,28 @@ export interface EvalReport {
   configs: ModelEvalSummary[];
 }
 
+export interface MlClassifierEntry {
+  model_name: string;
+  algorithm: string;
+  accuracy_pct: number;
+  macro_precision_pct: number;
+  macro_recall_pct: number;
+  macro_f1_pct: number;
+  train_samples: number;
+  test_samples: number;
+  vocab_size: number;
+}
+
+export interface MlModelComparisonReport {
+  trained_at: string;
+  dataset_path: string;
+  total_samples: number;
+  class_distribution: Record<string, number>;
+  split_ratio: string;
+  winner_model: string;
+  models: MlClassifierEntry[];
+}
+
 export interface HealthResponse {
   status: string;
   service: string;

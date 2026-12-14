@@ -1,4 +1,5 @@
 import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
+import { customIntentClassifier } from './customClassifier.ts';
 import { loadPreprocessedCatalog } from './preprocess.ts';
 import { CatalogRetriever, type RetrievalHit } from './retriever.ts';
 import type {
@@ -196,6 +197,7 @@ class GeminiCuratorService {
       params.config_id && params.config_id in MODEL_CONFIGS ? params.config_id : DEFAULT_CONFIG_ID;
     const spec = MODEL_CONFIGS[configId];
 
+    const intentPred = customIntentClassifier.classify(question);
     const { hits, intent } = this.retriever.retrieve(question, spec.retrieval_mode);
 
     const contextBlock =
@@ -213,7 +215,9 @@ class GeminiCuratorService {
             .join('\n')}\n`
         : '';
 
-    const intentHintParts: string[] = [];
+    const intentHintParts: string[] = [
+      `Klasifikasi Intent ML Sendiri: ${intentPred.intent} (confidence ${intentPred.confidence})`,
+    ];
     if (intent.ageRange) intentHintParts.push(`Target usia terdeteksi: ${intent.ageRange}`);
     if (intent.wantsPreorder) intentHintParts.push('Pelanggan menanyakan produk Pre-Order');
     if (intent.bookFormat) intentHintParts.push(`Format terdeteksi: ${intent.bookFormat}`);
@@ -301,6 +305,11 @@ class GeminiCuratorService {
       config_id: spec.id,
       retrieved_count: hits.length,
       latency_ms: latencyMs,
+      intent_prediction: {
+        intent: intentPred.intent,
+        confidence: intentPred.confidence,
+        model: intentPred.model,
+      },
       token_usage: usage
         ? {
             prompt_tokens: usage.promptTokenCount ?? 0,

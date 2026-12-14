@@ -1,0 +1,97 @@
+{
+  "trained_at": "2026-12-14T14:39:26.592Z",
+  "dataset_path": "data/raw/intent_dataset.json",
+  "total_samples": 80,
+  "class_distribution": {
+    "rekomendasi_usia": 20,
+    "cek_preorder_stok": 20,
+    "cari_produk_budget": 20,
+    "out_of_scope": 20
+  },
+  "split_ratio": "75% Train / 25% Stratified Test",
+  "winner_model": "Softmax Logistic Regression (Custom)",
+  "models": [
+    {
+      "model_name": "Multinomial Naive Bayes (Custom)",
+      "algorithm": "N-Gram Bag-of-Words + Laplace Smoothing (alpha=0.5)",
+      "accuracy_pct": 85,
+      "macro_precision_pct": 86.7,
+      "macro_recall_pct": 85,
+      "macro_f1_pct": 85.4,
+      "train_samples": 60,
+      "test_samples": 20,
+      "vocab_size": 737,
+      "per_class": [
+        {
+          "label": "rekomendasi_usia",
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "support": 5
+        },
+        {
+          "label": "cek_preorder_stok",
+          "precision": 66.7,
+          "recall": 80,
+          "f1": 72.7,
+          "support": 5
+        },
+        {
+          "label": "cari_produk_budget",
+          "precision": 80,
+          "recall": 80,
+          "f1": 80,
+          "support": 5
+        },
+        {
+          "label": "out_of_scope",
+          "precision": 100,
+          "recall": 80,
+          "f1": 88.9,
+          "support": 5
+        }
+      ]
+    },
+    {
+      "model_name": "Softmax Logistic Regression (Custom)",
+      "algorithm": "TF-IDF Unigram+Bigram + L2 Regularized Gradient Descent",
+      "accuracy_pct": 85,
+      "macro_precision_pct": 86.7,
+      "macro_recall_pct": 85,
+      "macro_f1_pct": 85.4,
+      "train_samples": 60,
+      "test_samples": 20,
+      "vocab_size": 737,
+      "per_class": [
+        {
+          "label": "rekomendasi_usia",
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "support": 5
+        },
+        {
+          "label": "cek_preorder_stok",
+          "precision": 66.7,
+          "recall": 80,
+          "f1": 72.7,
+          "support": 5
+        },
+        {
+          "label": "cari_produk_budget",
+          "precision": 80,
+          "recall": 80,
+          "f1": 80,
+          "support": 5
+        },
+        {
+          "label": "out_of_scope",
+          "precision": 100,
+          "recall": 80,
+          "f1": 88.9,
+          "support": 5
+        }
+      ]
+    }
+  ]
+}

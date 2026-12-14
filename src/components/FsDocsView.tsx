@@ -220,10 +220,13 @@ app.post('/api/assistant/chat', async (req, res) => {
           <pre className="overflow-auto rounded-lg border border-[#E7E2D8] bg-[#FAF8F4] p-4 font-mono text-xs leading-relaxed text-[#1C1917]">
             {curlSnippet}
           </pre>
-          <div className="border-t border-[#E7E2D8] pt-3 text-xs text-[#57534E] space-y-1">
-            <p className="font-semibold text-[#1C1917]">Catatan Deployment:</p>
+          <div className="border-t border-[#E7E2D8] pt-3 text-xs text-[#57534E] space-y-2">
+            <p className="font-semibold text-[#1C1917]">Dokumentasi API Key &amp; Environment Variable (Untuk Tim FS):</p>
             <p>
-              Pastikan <span className="font-mono text-[#1C1917]">GEMINI_API_KEY</span> disimpan di environment server (Settings &gt; Secrets), bukan di kode frontend browser.
+              1. <span className="font-mono text-[#1C1917]">GEMINI_API_KEY</span>: Kunci autentikasi Gemini API yang dibuat di Google AI Studio (bukan key buatan custom). Wajib dipasang di <span className="font-mono">.env</span> sisi server AI (<span className="font-mono">AI-Service</span> / server ini), jangan ditaruh di kode frontend browser atau di-commit ke GitHub.
+            </p>
+            <p>
+              2. <span className="font-mono text-[#1C1917]">RAG_API_URL</span>: URL server AI yang dipasang di <span className="font-mono">.env</span> repo <span className="font-mono">backend-gerai-muslim</span> agar <span className="font-mono">ragProxy.service.js</span> memanggil <span className="font-mono">GET /health</span>, <span className="font-mono">POST /chat</span>, dan <span className="font-mono">POST /sync-products</span> tanpa header API Key tambahan.
             </p>
           </div>
         </div>
